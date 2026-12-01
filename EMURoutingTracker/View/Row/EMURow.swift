@@ -15,7 +15,7 @@ struct EMURow: View {
     var body: some View {
         HStack {
             Button {
-                path.append(Query.trainOrEmu(trainOrEmu: emu.train))
+                path.append(Query.trainOrEmu(trainOrEmu: emu.singleTrain))
             } label: {
                 Text(emu.train).font(.system(.body, design: .monospaced))
             }

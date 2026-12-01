@@ -57,6 +57,12 @@ class EMUTrainViewModel: ObservableObject {
         fetchTask?.cancel()
     }
     
+    // A single train number, such as "G2".
+    private static func isTrainNumber(_ keyword: String) -> Bool {
+        let pattern = #"^[CDGKSTX]\d{1,4}$"#
+        return keyword.range(of: pattern, options: .regularExpression) != nil
+    }
+    
     private func handleGetTrackingRecord(keyword: String) async {
         await TrainInfoProvider.shared.cancelAll()
         query = keyword
@@ -69,7 +75,7 @@ class EMUTrainViewModel: ObservableObject {
         }
         
         do {
-            if (keyword.starts(with: "C") && !keyword.starts(with: "CR")) || keyword.starts(with: "G") || keyword.starts(with: "D") {
+            if Self.isTrainNumber(keyword) {
                 let results = try await moerailProvider.request(target: .train(keyword: keyword), as: [EMUTrainAssociation].self)
                 try Task.checkCancellation()
                 emuTrainAssocList = results

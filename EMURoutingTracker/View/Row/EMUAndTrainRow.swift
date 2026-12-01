@@ -38,7 +38,7 @@ struct EMUAndTrainRow: View {
                     .font(.system(.callout, design: .monospaced))
                     .foregroundStyle(.blue)
                     .onTapGesture {
-                        path.append(Query.trainOrEmu(trainOrEmu: emuTrainAssoc.train))
+                        path.append(Query.trainOrEmu(trainOrEmu: emuTrainAssoc.singleTrain))
                     }
                 if let trainInfo = emuTrainAssoc.trainInfo {
                     Text("\(trainInfo.from) ⇀ \(trainInfo.to)")

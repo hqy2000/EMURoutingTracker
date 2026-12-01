@@ -22,7 +22,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
                 $0.sessionSampleRate = 1
             }
             
-            options.experimental.enableLogs = true
+            options.enableLogs = true
         }
         return true
     }
