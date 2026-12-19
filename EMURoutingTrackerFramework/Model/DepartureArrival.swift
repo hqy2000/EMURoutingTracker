@@ -43,7 +43,7 @@ struct DepartureArrival: Codable, Hashable, Identifiable {
 //    let noSeat: String
     
     var isEMU: Bool {
-        return trainNo.starts(with: "G") || trainNo.starts(with: "D") || trainNo.starts(with: "C")
+        Train.isTrainNumber(trainNo)
     }
     
     enum CodingKeys: String, CodingKey {

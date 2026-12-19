@@ -13,6 +13,11 @@ struct Train: Codable, Hashable {
     let train_no: String
     let date: String
     let station_train_code: String
+
+    static func isTrainNumber(_ keyword: String) -> Bool {
+        let pattern = #"^[CDGKSTX]\d{1,4}$"#
+        return keyword.range(of: pattern, options: .regularExpression) != nil
+    }
     
     enum CodingKeys: String, CodingKey {
         case from = "from_station"
